@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "highblock",
+	"version": "${version}",
+	"name": "${name}",
+	"description": "Quick SkyBlock helpers. So far foraging: trees, profit, regrow timers and when to leave a tree. Prices provided by SkyCofl (https://sky.coflnet.com/data). Not affiliated with or endorsed by Hypixel.",
+	"authors": ["HighTierNon"],
+	"contact": {
+		"homepage": "https://github.com/tkinggidra/highblockaddons",
+		"sources": "https://github.com/tkinggidra/highblockaddons",
+		"issues": "https://github.com/tkinggidra/highblockaddons/issues"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/highblock/icon.png",
+	"environment": "client",
+	"accessWidener": "highblock.accesswidener",
+	"entrypoints": {
+		"client": ["ollie.highblock.HighBlock"],
+		"modmenu": ["ollie.highblock.ModMenuButton"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.169.0",
+		"fabric-language-kotlin": ">=1.14.2"
+	},
+	"breaks": {
+		"foraging": "*"
+	}
+}

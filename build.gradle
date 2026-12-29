@@ -1,0 +1,96 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'com.gradleup.shadow' version '9.6.1'
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		url = 'https://maven.notenoughupdates.org/releases/'
+		content { includeGroup 'org.notenoughupdates.moulconfig' }
+	}
+	maven {
+		url = 'https://maven.terraformersmc.com/releases/'
+		content { includeGroup 'com.terraformersmc' }
+	}
+}
+
+// Libraries that go inside our own jar.
+configurations {
+	inside
+	implementation.extendsFrom inside
+}
+
+loom {
+	// MoulConfig needs a few of the game's private methods.
+	accessWidenerPath = file('src/main/resources/highblock.accesswidener')
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
+	// Only for the settings button in its list. The mod works the same without it.
+	compileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+	inside "org.notenoughupdates.moulconfig:modern-26.3:${project.moulconfig_version}"
+
+	testImplementation platform('org.junit:junit-bom:5.13.4')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+processResources {
+	// Our own licence. The ones of the libraries are in src/main/resources/META-INF/licenses, with the GPL that the LGPL refers to.
+	from('LICENSE') { into 'META-INF' }
+	def version = project.version
+	def name = project.mod_name
+	inputs.property 'version', version
+	inputs.property 'name', name
+	filesMatching(['fabric.mod.json', 'assets/highblock/lang/*.json']) {
+		expand 'version': version, 'name': name
+	}
+}
+
+// The jar without libraries. The one to install is made by shadowJar.
+jar {
+	archiveClassifier = 'without-libraries'
+	destinationDirectory = layout.buildDirectory.dir('devlibs') // Not next to the one to install.
+}
+
+// The libraries, without the files that say which mod a jar is.
+tasks.register('unpackLibraries', Sync) {
+	from { configurations.inside.collect { zipTree(it) } }
+	exclude 'fabric.mod.json', 'moulconfig.accesswidener', 'LICENSE' // The licences are in META-INF/licenses.
+	into layout.buildDirectory.dir('libraries')
+}
+
+shadowJar {
+	archiveClassifier = ''
+	configurations = []
+	from unpackLibraries
+	// Under our own name, so that it can't get mixed up with the MoulConfig inside SkyHanni.
+	relocate 'io.github.notenoughupdates.moulconfig', 'ollie.highblock.deps.moulconfig'
+	mergeServiceFiles()
+}
+
+assemble.dependsOn shadowJar
+
+// Makes the setup that new players start with from someone's settings: ./gradlew makeDefaults -Pfrom=path/to/config.json
+tasks.register('makeDefaults', JavaExec) {
+	classpath = sourceSets.test.runtimeClasspath
+	mainClass = 'ollie.highblock.MakeDefaults'
+	args findProperty('from') ?: ''
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 25
+}
+
+test {
+	useJUnitPlatform()
+}
+
+// Only on my own computer: a test world, tests in a real game window, and a helper for reading menus. The mod doesn't need them.
+if (file('local.gradle').exists()) apply from: 'local.gradle'

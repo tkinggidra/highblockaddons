@@ -1,0 +1,407 @@
+{
+  "general": {
+    "prices": "INSTANT_SELL",
+    "auctionPrices": true,
+    "checkVersion": true,
+    "boldText": "NUMBERS",
+    "pauseAfterSeconds": 60
+  },
+  "highlights": {
+    "fill": 100,
+    "width": 3.0,
+    "glow": 0,
+    "smooth": 6
+  },
+  "foraging": {
+    "tracker": {
+      "show": true,
+      "levelPanel": true,
+      "buffsPanel": true,
+      "onlyChopping": true,
+      "wood": "ALL",
+      "period": "TOTAL",
+      "grouped": false,
+      "rows": 10,
+      "pace": true,
+      "dyeMeter": true,
+      "presets": {},
+      "position": {
+        "parent": null,
+        "on": "TOP_LEFT",
+        "own": "TOP_LEFT",
+        "x": 6,
+        "y": 6,
+        "scale": 80,
+        "autoAnchor": true
+      },
+      "levelPosition": {
+        "parent": null,
+        "on": "TOP_RIGHT",
+        "own": "TOP_RIGHT",
+        "x": -6,
+        "y": 6,
+        "scale": 80,
+        "autoAnchor": true
+      },
+      "buffsPosition": {
+        "parent": null,
+        "on": "TOP_RIGHT",
+        "own": "TOP_RIGHT",
+        "x": -6,
+        "y": 59,
+        "scale": 100,
+        "autoAnchor": true
+      },
+      "dyePosition": {
+        "parent": null,
+        "on": "TOP",
+        "own": "TOP",
+        "x": 0,
+        "y": 6,
+        "scale": 100,
+        "autoAnchor": true
+      }
+    },
+    "trees": {
+      "highlight": false,
+      "colourBySize": true,
+      "tags": false,
+      "tagCount": 5,
+      "tag": {
+        "size": 100,
+        "background": 55,
+        "bold": true,
+        "distance": 256
+      },
+      "next": false,
+      "stats": true,
+      "statsTag": {
+        "size": 100,
+        "background": 55,
+        "bold": true,
+        "distance": 256
+      },
+      "dyeGlow": true
+    },
+    "done": {
+      "show": true,
+      "look": "TICK",
+      "tag": {
+        "size": 130,
+        "background": 55,
+        "bold": true,
+        "distance": 256
+      },
+      "mangroves": true,
+      "sound": {
+        "on": true,
+        "sound": "BELL",
+        "volume": 40,
+        "pitch": 100
+      },
+      "notDoneSound": {
+        "on": true,
+        "sound": "BASS",
+        "volume": 60,
+        "pitch": 70
+      },
+      "nextSound": {
+        "on": false,
+        "sound": "TICK",
+        "volume": 15,
+        "pitch": 100
+      },
+      "advanced": {
+        "fallsAt": 85
+      }
+    },
+    "sweepArea": {
+      "show": true,
+      "color": {
+        "fill": "0:128:64:46:24",
+        "parts": "TINT",
+        "ownOutline": false,
+        "outline": "0:128:255:255:255",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      }
+    },
+    "islandStats": {
+      "show": true,
+      "tag": {
+        "size": 100,
+        "background": 25,
+        "bold": false,
+        "distance": 32
+      },
+      "fig": "-650.5 / 90 / -2.5",
+      "mangrove": "-646.5 / 90 / -4.5",
+      "helix": "-652.5 / 99 / 218.5"
+    },
+    "helpers": {
+      "treeProgress": false,
+      "styleTip": false,
+      "regrowTip": true,
+      "timberAlert": true,
+      "timberSound": {
+        "on": false,
+        "sound": "XYLOPHONE",
+        "volume": 50,
+        "pitch": 100
+      },
+      "dropAlert": true,
+      "mobAlert": "OFF",
+      "rareSound": {
+        "on": false,
+        "sound": "CHIME",
+        "volume": 60,
+        "pitch": 100
+      },
+      "hiveLine": true,
+      "hiveLook": {
+        "fill": "0:48:255:210:60",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:210:60",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "hiveTag": {
+        "size": 70,
+        "background": 55,
+        "bold": true,
+        "distance": 256
+      },
+      "queenBee": false,
+      "hiveSound": {
+        "on": false,
+        "sound": "CHIME",
+        "volume": 50,
+        "pitch": 100
+      },
+      "veilshrooms": false,
+      "veilshroomLook": {
+        "fill": "0:96:255:48:80",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:48:80",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "seaLumies": false,
+      "seaLumiesCount": 3,
+      "lumiesLook": {
+        "fill": "0:96:64:224:255",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:64:224:255",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "lushlilac": false,
+      "lilacLook": {
+        "fill": "0:96:255:122:224",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:122:224",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "beaconAlert": false,
+      "beaconSound": {
+        "on": false,
+        "sound": "FLUTE",
+        "volume": 50,
+        "pitch": 100
+      },
+      "beaconTuning": false,
+      "buff": true,
+      "beaconBoost": true,
+      "contestTimer": true,
+      "axe": true,
+      "sisters": false,
+      "heartLevels": true,
+      "heartMenu": true,
+      "couponPrices": false,
+      "mute": true,
+      "hideFallingLogs": false,
+      "hideTooTough": true,
+      "hideRegrowing": true,
+      "hideBuffsElsewhere": false
+    },
+    "sessions": {
+      "dailyTrees": false,
+      "wasted": true
+    },
+    "levels": {
+      "level": true,
+      "milestones": true,
+      "levelUp": true,
+      "sound": {
+        "on": true,
+        "sound": "VIBRAPHONE",
+        "volume": 60,
+        "pitch": 100
+      },
+      "weight": true
+    },
+    "colors": {
+      "set": "CLASSIC",
+      "done": {
+        "fill": "0:150:214:61:255",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:214:61:255",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "notDone": {
+        "fill": "0:150:255:74:28",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:74:28",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "next": {
+        "fill": "0:24:255:170:31",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:170:31",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "bigFig": {
+        "fill": "0:128:85:255:85",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:85:255:85",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "mediumFig": {
+        "fill": "0:128:255:255:85",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:255:85",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "smallFig": {
+        "fill": "0:128:170:170:170",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:170:170:170",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "mangrove": {
+        "fill": "0:128:255:85:85",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:255:85:85",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "helix": {
+        "fill": "0:128:85:255:255",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:85:255:255",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "park": {
+        "fill": "0:128:199:154:91",
+        "parts": "BOTH",
+        "ownOutline": false,
+        "outline": "0:242:199:154:91",
+        "ownSize": false,
+        "width": 3.0,
+        "glow": 0,
+        "picture": "",
+        "pictureOpacity": 50,
+        "distance": 128
+      },
+      "looks": {
+        "show": false,
+        "fig": "",
+        "mangrove": "",
+        "helix": "",
+        "helixRed": ""
+      }
+    },
+    "chat": {
+      "gifts": "COMPACT",
+      "look": "STARS_FIRST",
+      "recap": false,
+      "sweep": "COMPACT",
+      "savedLine": false,
+      "custom": {
+        "format": "{stars} \u003ccolor:gray\u003eYou cut\u003c/color\u003e \u003cgradient:percent:white\u003e\u003cbold\u003e{percent}\u003c/bold\u003e\u003c/gradient\u003e \u003ccolor:gray\u003eof a\u003c/color\u003e \u003cgradient:tree\u003e\u003cbold\u003e{tree} Tree\u003c/bold\u003e\u003c/gradient\u003e \u003ccolor:gray\u003efor\u003c/color\u003e \u003cgradient:coins\u003e\u003cbold\u003e{coins}\u003c/bold\u003e\u003c/gradient\u003e"
+      }
+    },
+    "drops": {
+      "above": "OFF",
+      "hidden": [
+        "Hummingbird Shard",
+        "Common Foraging Wisdom Booster"
+      ]
+    },
+    "skyHanni": {
+      "fillIn": true
+    }
+  }
+}

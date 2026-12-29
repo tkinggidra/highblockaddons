@@ -1,0 +1,9 @@
+{
+	"key.category.highblock.main": "${name}",
+	"key.highblock.settings": "Open Settings",
+	"key.highblock.layout": "Edit Panel Layout",
+	"key.foraging.highlight": "Toggle Tree Highlight",
+	"key.foraging.sweep_messages": "Change Sweep Messages",
+	"key.foraging.panel": "Show/Hide Tracker Panel",
+	"key.foraging.honeyhives": "Honeyhive Guide On/Off"
+}
